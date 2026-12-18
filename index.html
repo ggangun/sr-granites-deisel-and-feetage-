@@ -12,3 +12,1831 @@
   <p>Our website is now live!</p>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SR Granites — Footage &amp; Diesel Intake Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f6f8;
+      color: #0f172a;
+    }
+
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="number"].no-spin::-webkit-inner-spin-button,
+    input[type="number"].no-spin::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"].no-spin {
+      -moz-appearance: textfield;
+    }
+
+    .suite-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .suite-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+    <!-- 1. Top Navigation Bar -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900 text-amber-400 font-extrabold text-sm tracking-tight shrink-0">
+            SR
+          </span>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+                SR Granites
+              </h1>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
+                Separate Intake Apps
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Footage &amp; Diesel Intake Suite — independent modules, isolated storage &amp; read-only reconciliation
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="globalYearFilter" class="sr-only">Year Filter</label>
+          <select
+            id="globalYearFilter"
+            class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900"
+          >
+            <option value="ALL">All Years</option>
+          </select>
+
+          <button
+            type="button"
+            id="openAddYearBtn"
+            class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            + Year
+          </button>
+
+          <label for="globalMonthFilter" class="sr-only">Quick Month Filter</label>
+          <select
+            id="globalMonthFilter"
+            class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900"
+          >
+            <option value="ALL" selected>All Months</option>
+            <option value="01">Jan</option>
+            <option value="02">Feb</option>
+            <option value="03">Mar</option>
+            <option value="04">Apr</option>
+            <option value="05">May</option>
+            <option value="06">Jun</option>
+            <option value="07">Jul</option>
+            <option value="08">Aug</option>
+            <option value="09">Sep</option>
+            <option value="10">Oct</option>
+            <option value="11">Nov</option>
+            <option value="12">Dec</option>
+          </select>
+
+          <button
+            type="button"
+            id="installApkGuideBtn"
+            class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-900 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            Install / APK Guide
+          </button>
+
+          <button
+            type="button"
+            id="backupJsonBtn"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            Export JSON
+          </button>
+
+          <label class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-300 text-xs sm:text-sm font-bold transition cursor-pointer">
+            <span>Import JSON</span>
+            <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+          </label>
+
+          <button
+            type="button"
+            id="load2026SampleBtn"
+            class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            Load 2026 Sample Data
+          </button>
+
+          <button
+            type="button"
+            id="clearSampleBtn"
+            class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-800 border border-red-200 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            Clear Sample Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Custom Year Drawer/Bar (2000-2099) -->
+      <div id="addYearPanel" class="hidden rounded-xl bg-slate-50 border border-slate-300 p-3 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-extrabold text-slate-800">Add Operating Year (2000–2099):</span>
+        <input
+          type="number"
+          id="customYearInput"
+          min="2000"
+          max="2099"
+          placeholder="e.g., 2027"
+          class="no-spin w-28 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-slate-900"
+        />
+        <button type="button" id="saveCustomYearBtn" class="px-3 py-1.5 rounded-lg bg-slate-900 text-amber-300 text-xs font-bold cursor-pointer">
+          Add &amp; Select
+        </button>
+        <button type="button" id="cancelCustomYearBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+          Cancel
+        </button>
+      </div>
+
+      <!-- Mode Tabs -->
+      <nav aria-label="Workspace Modules" class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
+        <button
+          type="button"
+          data-suite-tab="footage"
+          class="suite-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer"
+        >
+          Footage App
+        </button>
+        <button
+          type="button"
+          data-suite-tab="diesel"
+          class="suite-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer"
+        >
+          Diesel App
+        </button>
+        <button
+          type="button"
+          data-suite-tab="reconciliation"
+          class="suite-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer"
+        >
+          Reconciliation
+        </button>
+      </nav>
+    </header>
+
+    <!-- Toast / Feedback Banner -->
+    <div id="suiteBanner" class="hidden rounded-xl border px-4 py-3 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 shadow-sm">
+      <span id="suiteBannerText"></span>
+      <button type="button" id="closeSuiteBannerBtn" class="font-bold px-1.5 py-0.5 rounded opacity-75 hover:opacity-100 cursor-pointer">✕</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- WORKSPACE 1: FOOTAGE INTAKE APP (sr_footage_entries_v1)              -->
+    <!-- ===================================================================== -->
+    <section id="workspace-footage" class="suite-workspace space-y-5">
+      <!-- Footage KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 num-tabular">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Footage</div>
+          <div id="ftKpiTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0.0 ft</div>
+          <div class="text-xs text-slate-500 mt-1">Filtered entries</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Active Days</div>
+          <div id="ftKpiActiveDays" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div class="text-xs text-slate-500 mt-1">Distinct dates with ft &gt; 0</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Avg Footage / Active Day</div>
+          <div id="ftKpiAvgDay" class="text-2xl font-extrabold text-slate-900 mt-1">0.0 ft</div>
+          <div class="text-xs text-slate-500 mt-1">Per active drilling day</div>
+        </div>
+        <div class="bg-amber-50/90 border border-amber-300 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Depth-Grid Total</div>
+          <div id="ftKpiGridTotal" class="text-2xl font-extrabold text-amber-950 mt-1">0.0 ft</div>
+          <div id="ftKpiGridNote" class="text-[11px] text-amber-900 mt-1 leading-tight">
+            Mar 2026 daily total 6,333.5 ft vs depth-grid 1,780.0 ft
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Independent Footage Intake Form -->
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 id="ftFormTitle" class="text-base font-extrabold text-slate-900">Footage Intake Form</h2>
+              <p class="text-xs text-slate-500">Storage: <code class="font-mono text-slate-700">sr_footage_entries_v1</code></p>
+            </div>
+            <button type="button" id="ftResetFormBtn" class="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg cursor-pointer">
+              Reset
+            </button>
+          </div>
+
+          <form id="footageForm" class="space-y-3.5 num-tabular">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="ftDate" class="block text-xs font-bold text-slate-700 mb-1">Date (Any Year) *</label>
+                <input type="date" id="ftDate" min="2000-01-01" max="2099-12-31" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+              <div>
+                <label for="ftDerivedPeriod" class="block text-xs font-bold text-slate-700 mb-1">Derived Year / Month</label>
+                <input type="text" id="ftDerivedPeriod" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-sm font-bold text-slate-700" />
+              </div>
+            </div>
+
+            <!-- Operator Chips + Add Operator -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="ftOperatorSelect" class="text-xs font-bold text-slate-700">Operator *</label>
+                <button type="button" id="ftToggleAddOpBtn" class="text-xs font-bold text-blue-700 hover:text-blue-900 cursor-pointer">+ Add Operator</button>
+              </div>
+              <select id="ftOperatorSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900"></select>
+              <div id="ftOperatorChips" class="flex flex-wrap gap-1.5 mt-2"></div>
+              <div id="ftAddOpBox" class="hidden mt-2 p-2 rounded-xl bg-blue-50 border border-blue-200 flex gap-2">
+                <input type="text" id="ftNewOpInput" placeholder="New operator name..." class="flex-1 rounded-lg border border-blue-300 bg-white px-2.5 py-1.5 text-xs font-bold focus:outline-none" />
+                <button type="button" id="ftSaveOpBtn" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">Add</button>
+              </div>
+            </div>
+
+            <!-- Hole Depth Tier -->
+            <div>
+              <label for="ftDepth" class="block text-xs font-bold text-slate-700 mb-1">Hole Depth Tier (ft)</label>
+              <select id="ftDepth" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+                <option value="1">1 ft</option>
+                <option value="1.5">1.5 ft</option>
+                <option value="2">2 ft</option>
+                <option value="2.5">2.5 ft</option>
+                <option value="3" selected>3 ft</option>
+                <option value="3.5">3.5 ft</option>
+                <option value="4">4 ft</option>
+                <option value="4.5">4.5 ft</option>
+                <option value="5">5 ft</option>
+                <option value="5.5">5.5 ft</option>
+                <option value="6">6 ft</option>
+                <option value="8">8 ft</option>
+                <option value="9">9 ft</option>
+                <option value="9.5">9.5 ft</option>
+                <option value="10">10 ft</option>
+              </select>
+            </div>
+
+            <!-- No. of Holes × Depth Helper + Footage (ft) -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">No. of Holes × Depth Helper</span>
+                <button type="button" id="ftApplyHoleCalcBtn" class="text-xs font-bold text-emerald-900 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2 py-0.5 rounded-md cursor-pointer">
+                  Apply to Footage
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 items-center">
+                <div>
+                  <label for="ftHoleCount" class="block text-[11px] font-semibold text-slate-600 mb-0.5">No. of Holes</label>
+                  <input type="number" id="ftHoleCount" min="0" step="1" placeholder="0" class="no-spin w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                </div>
+                <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5">
+                  <div class="text-[10px] font-bold uppercase text-slate-500">Calculated Feet</div>
+                  <div id="ftHoleCalcReadout" class="text-sm font-extrabold text-slate-900">0.0 ft</div>
+                </div>
+              </div>
+              <div>
+                <label for="ftFootage" class="block text-xs font-bold text-slate-800 mb-1">Footage (ft) *</label>
+                <input type="number" id="ftFootage" step="0.5" min="0" placeholder="0.0" required class="no-spin w-full rounded-xl border-2 border-slate-900 bg-white px-3 py-2 text-base font-extrabold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+            </div>
+
+            <!-- Downtime Reason Code -->
+            <div>
+              <label for="ftReason" class="block text-xs font-bold text-slate-700 mb-1">Downtime Reason Code</label>
+              <select id="ftReason" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+                <option value="None">None</option>
+                <option value="Bit/Rod Wear">Bit/Rod Wear</option>
+                <option value="Compressor/Air Drop">Compressor/Air Drop</option>
+                <option value="Hard Rock/Fractures">Hard Rock/Fractures</option>
+                <option value="Blasting/Bench Prep">Blasting/Bench Prep</option>
+                <option value="Crew/Holiday">Crew/Holiday</option>
+              </select>
+            </div>
+
+            <!-- Rig/Face Notes -->
+            <div>
+              <label for="ftNotes" class="block text-xs font-bold text-slate-700 mb-1">Rig/Face Notes</label>
+              <input type="text" id="ftNotes" placeholder="Bench face, rig #, splitting line..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="submit" id="ftSubmitBtn" class="flex-1 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-sm shadow-sm transition cursor-pointer">
+                Save Footage Entry
+              </button>
+              <button type="button" id="ftCancelEditBtn" class="hidden py-3 px-3.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs cursor-pointer">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Footage Chart & Independent Table -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Daily Footage Trend</h2>
+                  <p class="text-xs text-slate-500">Drilled feet per day (Footage App)</p>
+                </div>
+                <span id="ftChartBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">All Years</span>
+              </div>
+              <div class="relative h-56 w-full">
+                <canvas id="footageTrendChart"></canvas>
+                <div id="footageChartFallback" class="hidden h-full flex items-center justify-center text-xs font-semibold text-slate-500">
+                  Chart library unavailable — use the table below for daily totals.
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Depth-Tier Breakdown</h2>
+                  <p class="text-xs text-slate-500">Footage by hole depth (1–10 ft)</p>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-950">Depth Tiers</span>
+              </div>
+              <div class="relative h-56 w-full">
+                <canvas id="footageDepthChart"></canvas>
+                <div id="footageDepthFallback" class="hidden h-full flex items-center justify-center text-xs font-semibold text-slate-500">
+                  Depth-tier chart unavailable.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Footage Entries Table</h2>
+                <p id="ftTableCaption" class="text-xs text-slate-500">0 entries</p>
+              </div>
+              <button type="button" id="exportFootageCsvBtn" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer self-start sm:self-auto">
+                Export Footage CSV
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="ftFilterOperator" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Operator Filter</label>
+                <select id="ftFilterOperator" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold">
+                  <option value="ALL">All Operators</option>
+                </select>
+              </div>
+              <div>
+                <label for="ftFilterSearch" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Search</label>
+                <input type="text" id="ftFilterSearch" placeholder="Operator, reason, rig/face note..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm" />
+              </div>
+            </div>
+
+            <div class="overflow-x-auto suite-scroll border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse num-tabular">
+                <thead>
+                  <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                    <th class="py-2.5 px-3 whitespace-nowrap">Date</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap">Operator</th>
+                    <th class="py-2.5 px-2.5 text-right whitespace-nowrap">Depth</th>
+                    <th class="py-2.5 px-2.5 text-right whitespace-nowrap">Footage</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap">Reason</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap">Rig/Face Notes</th>
+                    <th class="py-2.5 px-2 text-center whitespace-nowrap">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="footageTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- WORKSPACE 2: DIESEL INTAKE APP (sr_diesel_entries_v1)                -->
+    <!-- ===================================================================== -->
+    <section id="workspace-diesel" class="suite-workspace hidden space-y-5">
+      <!-- Diesel KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 num-tabular">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Diesel Issued (L)</div>
+          <div id="dsKpiTotal" class="text-2xl font-extrabold text-amber-800 mt-1">0.0 L</div>
+          <div class="text-xs text-slate-500 mt-1">Filtered fuel issues</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Active Fuel Days</div>
+          <div id="dsKpiActiveDays" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div class="text-xs text-slate-500 mt-1">Distinct dates with L &gt; 0</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">20 L Shift Count</div>
+          <div id="dsKpi20Count" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div class="text-xs text-slate-500 mt-1">Entries equal to 20 L</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">40 L Shift Count</div>
+          <div id="dsKpi40Count" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div class="text-xs text-slate-500 mt-1">Entries equal to 40 L</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Independent Diesel Intake Form -->
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 id="dsFormTitle" class="text-base font-extrabold text-slate-900">Diesel Intake Form</h2>
+              <p class="text-xs text-slate-500">Storage: <code class="font-mono text-slate-700">sr_diesel_entries_v1</code></p>
+            </div>
+            <button type="button" id="dsResetFormBtn" class="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg cursor-pointer">
+              Reset
+            </button>
+          </div>
+
+          <form id="dieselForm" class="space-y-3.5 num-tabular">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="dsDate" class="block text-xs font-bold text-slate-700 mb-1">Date (Any Year) *</label>
+                <input type="date" id="dsDate" min="2000-01-01" max="2099-12-31" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+              <div>
+                <label for="dsDerivedPeriod" class="block text-xs font-bold text-slate-700 mb-1">Derived Year / Month</label>
+                <input type="text" id="dsDerivedPeriod" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-sm font-bold text-slate-700" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="dsSource" class="block text-xs font-bold text-slate-700 mb-1">Bunk / Source *</label>
+                <select id="dsSource" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+                  <option value="Main Bunk">Main Bunk</option>
+                  <option value="Reserve Tank">Reserve Tank</option>
+                  <option value="Bowzer">Bowzer</option>
+                  <option value="Meter Top-Up">Meter Top-Up</option>
+                </select>
+              </div>
+              <div>
+                <label for="dsTarget" class="block text-xs font-bold text-slate-700 mb-1">Operator / Vehicle *</label>
+                <select id="dsTarget" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+                  <option value="Murali">Murali</option>
+                  <option value="Srinu">Srinu</option>
+                  <option value="Ganesh">Ganesh</option>
+                  <option value="G Nagaraju">G Nagaraju</option>
+                  <option value="V Nagaraju">V Nagaraju</option>
+                  <option value="Raju">Raju</option>
+                  <option value="Compressor 1">Compressor 1</option>
+                  <option value="Compressor 2">Compressor 2</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Shift Presets + Diesel Issued (L) -->
+            <div>
+              <div class="flex items-center justify-between flex-wrap gap-1 mb-1">
+                <label for="dsLiters" class="text-xs font-bold text-slate-700">Diesel Issued (L) *</label>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-ds-preset="20" class="ds-preset px-2.5 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-xs font-bold text-amber-950 cursor-pointer">20 L</button>
+                  <button type="button" data-ds-preset="40" class="ds-preset px-2.5 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-xs font-bold text-amber-950 cursor-pointer">40 L</button>
+                  <button type="button" data-ds-preset="60" class="ds-preset px-2.5 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-xs font-bold text-amber-950 cursor-pointer">60 L</button>
+                  <button type="button" data-ds-preset="0" class="ds-preset px-2.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">0 L</button>
+                </div>
+              </div>
+              <input type="number" id="dsLiters" step="0.5" min="0" placeholder="0.0" required class="no-spin w-full rounded-xl border-2 border-slate-900 bg-white px-3 py-2 text-base font-extrabold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="dsMeter" class="block text-xs font-bold text-slate-700 mb-1">Opening / Closing Meter</label>
+                <input type="text" id="dsMeter" placeholder="e.g., 1420 / 1428" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+              <div>
+                <label for="dsSlipNo" class="block text-xs font-bold text-slate-700 mb-1">Receipt / Slip #</label>
+                <input type="text" id="dsSlipNo" placeholder="e.g., SLIP-304" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+            </div>
+
+            <div>
+              <label for="dsNotes" class="block text-xs font-bold text-slate-700 mb-1">Fuel Notes</label>
+              <input type="text" id="dsNotes" placeholder="Shift allocation, tanker ref, notes..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="submit" id="dsSubmitBtn" class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-sm transition cursor-pointer">
+                Save Diesel Entry
+              </button>
+              <button type="button" id="dsCancelEditBtn" class="hidden py-3 px-3.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs cursor-pointer">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Diesel Chart & Independent Table -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Daily Diesel Issued (L)</h2>
+                  <p class="text-xs text-slate-500">Bar chart (Diesel App only)</p>
+                </div>
+                <span id="dsChartBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-950">All Years</span>
+              </div>
+              <div class="relative h-56 w-full">
+                <canvas id="dieselBarChart"></canvas>
+                <div id="dieselChartFallback" class="hidden h-full flex items-center justify-center text-xs font-semibold text-slate-500">
+                  Chart library unavailable — use the table below for daily totals.
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Shift-Size Breakdown</h2>
+                  <p class="text-xs text-slate-500">0 / 20 / 40 / 60+ L counts</p>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-800">Shifts</span>
+              </div>
+              <div class="relative h-56 w-full">
+                <canvas id="dieselShiftChart"></canvas>
+                <div id="dieselShiftFallback" class="hidden h-full flex items-center justify-center text-xs font-semibold text-slate-500">
+                  Shift breakdown chart unavailable.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Diesel Entries Table</h2>
+                <p id="dsTableCaption" class="text-xs text-slate-500">0 entries</p>
+              </div>
+              <button type="button" id="exportDieselCsvBtn" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer self-start sm:self-auto">
+                Export Diesel CSV
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="dsFilterSource" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Source Filter</label>
+                <select id="dsFilterSource" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold">
+                  <option value="ALL">All Sources</option>
+                  <option value="Main Bunk">Main Bunk</option>
+                  <option value="Reserve Tank">Reserve Tank</option>
+                  <option value="Bowzer">Bowzer</option>
+                  <option value="Meter Top-Up">Meter Top-Up</option>
+                </select>
+              </div>
+              <div>
+                <label for="dsFilterSearch" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Search</label>
+                <input type="text" id="dsFilterSearch" placeholder="Operator, vehicle, slip #, note..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm" />
+              </div>
+            </div>
+
+            <div class="overflow-x-auto suite-scroll border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse num-tabular">
+                <thead>
+                  <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                    <th class="py-2.5 px-3 whitespace-nowrap">Date</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap">Source</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap">Operator / Vehicle</th>
+                    <th class="py-2.5 px-2.5 text-right whitespace-nowrap">Diesel (L)</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap">Meter / Slip</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap">Fuel Notes</th>
+                    <th class="py-2.5 px-2 text-center whitespace-nowrap">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dieselTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- WORKSPACE 3: READ-ONLY RECONCILIATION COMPARISON                      -->
+    <!-- ===================================================================== -->
+    <section id="workspace-reconciliation" class="suite-workspace hidden space-y-5 num-tabular">
+      <!-- Year-over-Year (YoY) Summary Cards -->
+      <div id="yoyCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Read-Only Reconciliation Check</h2>
+            <p class="text-xs text-slate-500">
+              Compares totals from <code class="font-mono">sr_footage_entries_v1</code> and <code class="font-mono">sr_diesel_entries_v1</code> by Year &amp; Month (optional Date filter) without merging records.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="reconDateFilter" class="sr-only">Optional Date Filter</label>
+            <input type="date" id="reconDateFilter" min="2000-01-01" max="2099-12-31" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold" />
+            <button type="button" id="clearReconDateBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+              Clear Date
+            </button>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-900 text-amber-300">
+              Read-Only Comparison
+            </span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto suite-scroll border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white text-[11px] font-bold uppercase tracking-wider">
+                <th class="py-3 px-3.5">Year — Month</th>
+                <th class="py-3 px-3.5 text-right">Footage App Total (ft)</th>
+                <th class="py-3 px-3.5 text-right">Diesel App Total (L)</th>
+                <th class="py-3 px-3.5 text-right">Derived Ft / L</th>
+                <th class="py-3 px-3.5">Anomaly / Sheet Reference Note</th>
+              </tr>
+            </thead>
+            <tbody id="reconciliationTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5">
+            <div class="font-extrabold text-amber-950">Jan 2026 Sheet Note</div>
+            <p class="text-amber-900 mt-1 leading-relaxed">
+              Murali sample entries are loaded in Footage App; monthly sheet summary (4,125.5 ft) vs. Murali daily total (3,126.0 ft) reflects a 999.5 ft sheet gap.
+            </p>
+          </div>
+          <div class="rounded-xl bg-slate-100 border border-slate-300 p-3.5">
+            <div class="font-extrabold text-slate-900">Feb 2026 Flag</div>
+            <p class="text-slate-700 mt-1 leading-relaxed">
+              0 ft / 0 L recorded in the 2026 Feb template — verify whether shutdown/no-drilling or unentered logs.
+            </p>
+          </div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5">
+            <div class="font-extrabold text-emerald-950">Mar 2026 Sheet Note</div>
+            <p class="text-emerald-900 mt-1 leading-relaxed">
+              Daily summary reports 6,333.5 ft &amp; 700 L vs. depth-grid 1,780.0 ft (4,553.5 ft gap); Diesel App pre-loads 700 L across 20 L / 40 L shifts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Install App / Android APK Guide Modal -->
+  <div id="installApkModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Install App &amp; Android APK Guide</h2>
+          <p class="text-xs text-slate-500 mt-0.5">PWA manifest &amp; service-worker-ready multi-year intake app</p>
+        </div>
+        <button type="button" id="closeApkModalBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 text-amber-950">
+          <span class="font-extrabold">Why no direct .apk download here:</span> A signed Android <code class="font-mono">.apk</code> / <code class="font-mono">.aab</code> requires Android SDK build tools and a developer keystore, which cannot be compiled or signed directly inside this chat interface.
+        </div>
+
+        <div class="space-y-1">
+          <div class="font-extrabold text-slate-900">1. Install Immediately on Android Chrome (Recommended)</div>
+          <p>Host <code class="font-mono">rock-drill-footage-intake.html</code> over HTTPS (or localhost), open it in <strong>Chrome on Android</strong>, tap <strong>⋮</strong>, and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+        </div>
+
+        <div class="space-y-1">
+          <div class="font-extrabold text-slate-900">2. Package as an APK / AAB</div>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>PWABuilder / Bubblewrap:</strong> Wrap your hosted PWA URL into a Trusted Web Activity (TWA) APK/AAB.</li>
+            <li><strong>Capacitor + Android Studio:</strong> Copy this file as <code class="font-mono">www/index.html</code> inside an Ionic Capacitor project, then run <code class="font-mono">npx cap sync android</code> and build the signed APK in Android Studio.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="downloadManifestBtn" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+          Download manifest.webmanifest
+        </button>
+        <button type="button" id="doneApkModalBtn" class="px-4 py-2 rounded-xl bg-slate-900 text-amber-300 text-xs font-bold cursor-pointer">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * SR Granites — Footage & Diesel Intake Suite (Multi-Year)
+     * Strictly separated modules:
+     *   - Footage App -> sr_footage_entries_v1
+     *   - Diesel App  -> sr_diesel_entries_v1
+     *   - Reconciliation -> read-only YoY + Year/Month/Date comparison
+     */
+    (function () {
+      const FOOTAGE_STORAGE_KEY = 'sr_footage_entries_v1';
+      const DIESEL_STORAGE_KEY = 'sr_diesel_entries_v1';
+      const OPERATORS_STORAGE_KEY = 'sr_footage_operators_v1';
+      const YEARS_STORAGE_KEY = 'sr_operating_years_v1';
+
+      const DEFAULT_OPERATORS = ['Murali', 'Srinu', 'Ganesh', 'G Nagaraju', 'V Nagaraju', 'Raju'];
+      const DEFAULT_YEARS = ['2024', '2025', '2026', '2027', '2028'];
+      const DEPTH_TIERS = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6', '8', '9', '9.5', '10'];
+
+      const SHEET_DISCREPANCY_NOTES = {
+        '2026-01': '2026 Sample Note: Summary 4,125.5 ft vs Murali daily total 3,126.0 ft (check Jan 22–31).',
+        '2026-02': '2026 Sample Flag: 0 ft / 0 L — confirm planned shutdown or missing log entries.',
+        '2026-03': '2026 Sample Note: Summary 6,333.5 ft & 700 L vs depth-grid 1,780.0 ft (4,553.5 ft gap).'
+      };
+
+      function createSampleFootageEntries() {
+        return [
+          { id: 'ft-2026-jan-1', date: '2026-01-03', operator: 'Murali', depth: 2.5, footage: 165.0, reason: 'None', notes: '[2026 Sample] Jan Murali depth grid' },
+          { id: 'ft-2026-jan-2', date: '2026-01-17', operator: 'Murali', depth: 2, footage: 110.0, reason: 'Hard Rock/Fractures', notes: '[2026 Sample] Jan Day 17 Murali' },
+          { id: 'ft-2026-mar-1', date: '2026-03-01', operator: 'Murali', depth: 2, footage: 154.0, reason: 'None', notes: '[2026 Sample] Rig 1 • Bench A line' },
+          { id: 'ft-2026-mar-2', date: '2026-03-02', operator: 'Murali', depth: 2.5, footage: 182.0, reason: 'None', notes: '[2026 Sample] Rig 1 • Splitting face' },
+          { id: 'ft-2026-mar-3', date: '2026-03-04', operator: 'Ganesh', depth: 3, footage: 160.0, reason: 'None', notes: '[2026 Sample] Rig 2 • 3 ft bench' },
+          { id: 'ft-2026-mar-4', date: '2026-03-06', operator: 'G Nagaraju', depth: 3.5, footage: 161.0, reason: 'None', notes: '[2026 Sample] Rig 2 • 3.5 ft face' },
+          { id: 'ft-2026-mar-5', date: '2026-03-10', operator: 'Srinu', depth: 3, footage: 0, reason: 'Crew/Holiday', notes: '[2026 Sample] No drilling logged' },
+          { id: 'ft-2026-mar-6', date: '2026-03-13', operator: 'Murali', depth: 4, footage: 192.0, reason: 'None', notes: '[2026 Sample] Rig 1 • 4 ft holes' },
+          { id: 'ft-2026-mar-7', date: '2026-03-17', operator: 'V Nagaraju', depth: 2.5, footage: 120.0, reason: 'Hard Rock/Fractures', notes: '[2026 Sample] Slow seam on Day 17' },
+          { id: 'ft-2026-mar-8', date: '2026-03-22', operator: 'Raju', depth: 2, footage: 116.0, reason: 'Bit/Rod Wear', notes: '[2026 Sample] Bit change mid-shift' },
+          { id: 'ft-2026-mar-9', date: '2026-03-26', operator: 'Murali', depth: 9.5, footage: 150.0, reason: 'None', notes: '[2026 Sample] Deep hole cluster' },
+          { id: 'ft-2026-mar-10', date: '2026-03-30', operator: 'Murali', depth: 2, footage: 184.0, reason: 'None', notes: '[2026 Sample] Month-end bench' },
+          { id: 'ft-2026-mar-11', date: '2026-03-31', operator: 'Ganesh', depth: 10, footage: 343.0, reason: 'None', notes: '[2026 Sample] Closing depth-grid balance (1,780.0 ft)' }
+        ];
+      }
+
+      function createSampleDieselEntries() {
+        return [
+          { id: 'ds-2026-jan-1', date: '2026-01-03', source: 'Main Bunk', target: 'Murali', liters: 20, meter: '1100 / 1104', slipNo: 'JN-01', notes: '[2026 Sample] Jan Murali issue' },
+          { id: 'ds-2026-jan-2', date: '2026-01-10', source: 'Main Bunk', target: 'Ganesh', liters: 40, meter: '1140 / 1149', slipNo: 'JN-02', notes: '[2026 Sample] Jan Ganesh 40L shift' },
+          { id: 'ds-2026-mar-1', date: '2026-03-01', source: 'Main Bunk', target: 'Murali', liters: 40, meter: '1400 / 1409', slipNo: 'MR-01', notes: '[2026 Sample] 40 L shift' },
+          { id: 'ds-2026-mar-2', date: '2026-03-02', source: 'Main Bunk', target: 'Murali', liters: 40, meter: '1409 / 1418', slipNo: 'MR-02', notes: '[2026 Sample] 40 L shift' },
+          { id: 'ds-2026-mar-3', date: '2026-03-03', source: 'Main Bunk', target: 'Ganesh', liters: 20, meter: '1418 / 1423', slipNo: 'MR-03', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-4', date: '2026-03-04', source: 'Main Bunk', target: 'G Nagaraju', liters: 20, meter: '1423 / 1428', slipNo: 'MR-04', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-5', date: '2026-03-05', source: 'Reserve Tank', target: 'Compressor 1', liters: 40, meter: '1428 / 1437', slipNo: 'MR-05', notes: '[2026 Sample] 40 L shift' },
+          { id: 'ds-2026-mar-6', date: '2026-03-06', source: 'Main Bunk', target: 'V Nagaraju', liters: 20, meter: '1437 / 1442', slipNo: 'MR-06', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-7', date: '2026-03-07', source: 'Main Bunk', target: 'Raju', liters: 20, meter: '1442 / 1447', slipNo: 'MR-07', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-8', date: '2026-03-08', source: 'Main Bunk', target: 'Murali', liters: 40, meter: '1447 / 1456', slipNo: 'MR-08', notes: '[2026 Sample] 40 L shift' },
+          { id: 'ds-2026-mar-11', date: '2026-03-11', source: 'Main Bunk', target: 'Srinu', liters: 20, meter: '1456 / 1461', slipNo: 'MR-09', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-12', date: '2026-03-12', source: 'Bowzer', target: 'Compressor 2', liters: 40, meter: '1461 / 1470', slipNo: 'MR-10', notes: '[2026 Sample] 40 L shift' },
+          { id: 'ds-2026-mar-13', date: '2026-03-13', source: 'Main Bunk', target: 'Murali', liters: 40, meter: '1470 / 1479', slipNo: 'MR-11', notes: '[2026 Sample] 40 L shift' },
+          { id: 'ds-2026-mar-14', date: '2026-03-14', source: 'Main Bunk', target: 'Ganesh', liters: 20, meter: '1479 / 1484', slipNo: 'MR-12', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-15', date: '2026-03-15', source: 'Main Bunk', target: 'G Nagaraju', liters: 40, meter: '1484 / 1493', slipNo: 'MR-13', notes: '[2026 Sample] 40 L shift' },
+          { id: 'ds-2026-mar-16', date: '2026-03-16', source: 'Meter Top-Up', target: 'V Nagaraju', liters: 20, meter: '1493 / 1498', slipNo: 'MR-14', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-17', date: '2026-03-17', source: 'Main Bunk', target: 'Raju', liters: 20, meter: '1498 / 1503', slipNo: 'MR-15', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-21', date: '2026-03-21', source: 'Main Bunk', target: 'Murali', liters: 40, meter: '1503 / 1512', slipNo: 'MR-16', notes: '[2026 Sample] 40 L shift' },
+          { id: 'ds-2026-mar-22', date: '2026-03-22', source: 'Main Bunk', target: 'Srinu', liters: 20, meter: '1512 / 1517', slipNo: 'MR-17', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-23', date: '2026-03-23', source: 'Main Bunk', target: 'Ganesh', liters: 40, meter: '1517 / 1526', slipNo: 'MR-18', notes: '[2026 Sample] 40 L shift' },
+          { id: 'ds-2026-mar-24', date: '2026-03-24', source: 'Reserve Tank', target: 'Compressor 1', liters: 20, meter: '1526 / 1531', slipNo: 'MR-19', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-25', date: '2026-03-25', source: 'Main Bunk', target: 'Murali', liters: 40, meter: '1531 / 1540', slipNo: 'MR-20', notes: '[2026 Sample] 40 L shift' },
+          { id: 'ds-2026-mar-26', date: '2026-03-26', source: 'Main Bunk', target: 'G Nagaraju', liters: 20, meter: '1540 / 1545', slipNo: 'MR-21', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-27', date: '2026-03-27', source: 'Main Bunk', target: 'V Nagaraju', liters: 20, meter: '1545 / 1550', slipNo: 'MR-22', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-28', date: '2026-03-28', source: 'Main Bunk', target: 'Raju', liters: 20, meter: '1550 / 1555', slipNo: 'MR-23', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-29', date: '2026-03-29', source: 'Main Bunk', target: 'Ganesh', liters: 20, meter: '1555 / 1560', slipNo: 'MR-24', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-30', date: '2026-03-30', source: 'Main Bunk', target: 'Murali', liters: 20, meter: '1560 / 1565', slipNo: 'MR-25', notes: '[2026 Sample] 20 L shift' },
+          { id: 'ds-2026-mar-31', date: '2026-03-31', source: 'Bowzer', target: 'Compressor 2', liters: 20, meter: '1565 / 1570', slipNo: 'MR-26', notes: '[2026 Sample] 20 L shift (700 L total)' }
+        ];
+      }
+
+      let activeTab = 'footage';
+      let globalYear = 'ALL';
+      let globalMonth = 'ALL'; // 'ALL' or '01'..'12'
+      let reconDateFilter = '';
+      let operatingYears = [...DEFAULT_YEARS];
+      let footageOperators = [...DEFAULT_OPERATORS];
+      let footageEntries = [];
+      let dieselEntries = [];
+      let editingFootageId = null;
+      let editingDieselId = null;
+      let footageChart = null;
+      let footageDepthChart = null;
+      let dieselChart = null;
+      let dieselShiftChart = null;
+
+      function extractYear(dateStr) {
+        return dateStr && /^\d{4}-\d{2}-\d{2}/.test(dateStr) ? dateStr.slice(0, 4) : '';
+      }
+
+      function extractMonthKey(dateStr) {
+        return dateStr && /^\d{4}-\d{2}-\d{2}/.test(dateStr) ? dateStr.slice(0, 7) : '';
+      }
+
+      function loadIndependentStores() {
+        try {
+          const rawYears = localStorage.getItem(YEARS_STORAGE_KEY);
+          if (rawYears) {
+            const parsed = JSON.parse(rawYears);
+            if (Array.isArray(parsed) && parsed.length) {
+              operatingYears = Array.from(new Set([...DEFAULT_YEARS, ...parsed.map(String)])).sort();
+            }
+          }
+        } catch (e) {
+          operatingYears = [...DEFAULT_YEARS];
+        }
+
+        try {
+          const rawOps = localStorage.getItem(OPERATORS_STORAGE_KEY);
+          if (rawOps) {
+            const parsedOps = JSON.parse(rawOps);
+            if (Array.isArray(parsedOps) && parsedOps.length) {
+              footageOperators = Array.from(new Set([...DEFAULT_OPERATORS, ...parsedOps]));
+            }
+          }
+        } catch (e) {
+          footageOperators = [...DEFAULT_OPERATORS];
+        }
+
+        try {
+          const rawFt = localStorage.getItem(FOOTAGE_STORAGE_KEY);
+          footageEntries = rawFt ? JSON.parse(rawFt) : createSampleFootageEntries();
+          if (!Array.isArray(footageEntries)) footageEntries = createSampleFootageEntries();
+        } catch (e) {
+          footageEntries = createSampleFootageEntries();
+        }
+
+        try {
+          const rawDs = localStorage.getItem(DIESEL_STORAGE_KEY);
+          dieselEntries = rawDs ? JSON.parse(rawDs) : createSampleDieselEntries();
+          if (!Array.isArray(dieselEntries)) dieselEntries = createSampleDieselEntries();
+        } catch (e) {
+          dieselEntries = createSampleDieselEntries();
+        }
+
+        // Ensure years present in stored entries are also selectable
+        const entryYears = new Set(operatingYears);
+        footageEntries.forEach((e) => { const y = extractYear(e.date); if (y) entryYears.add(y); });
+        dieselEntries.forEach((e) => { const y = extractYear(e.date); if (y) entryYears.add(y); });
+        operatingYears = Array.from(entryYears).sort();
+      }
+
+      function saveFootageStore() {
+        localStorage.setItem(FOOTAGE_STORAGE_KEY, JSON.stringify(footageEntries));
+        localStorage.setItem(OPERATORS_STORAGE_KEY, JSON.stringify(footageOperators));
+        localStorage.setItem(YEARS_STORAGE_KEY, JSON.stringify(operatingYears));
+      }
+
+      function saveDieselStore() {
+        localStorage.setItem(DIESEL_STORAGE_KEY, JSON.stringify(dieselEntries));
+        localStorage.setItem(YEARS_STORAGE_KEY, JSON.stringify(operatingYears));
+      }
+
+      function renderYearSelector() {
+        const sel = document.getElementById('globalYearFilter');
+        if (!sel) return;
+        sel.innerHTML = '<option value="ALL">All Years</option>';
+        operatingYears.forEach((y) => {
+          const opt = document.createElement('option');
+          opt.value = y;
+          opt.textContent = y;
+          opt.selected = globalYear === y;
+          sel.appendChild(opt);
+        });
+        sel.value = globalYear;
+      }
+
+      function matchesYearMonth(dateStr) {
+        if (!dateStr) return false;
+        const y = extractYear(dateStr);
+        const mm = dateStr.slice(5, 7);
+        if (globalYear !== 'ALL' && y !== globalYear) return false;
+        if (globalMonth !== 'ALL' && mm !== globalMonth) return false;
+        return true;
+      }
+
+      function getPeriodLabel() {
+        const monthNames = {
+          '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr', '05': 'May', '06': 'Jun',
+          '07': 'Jul', '08': 'Aug', '09': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec'
+        };
+        const yPart = globalYear === 'ALL' ? 'All Years' : globalYear;
+        const mPart = globalMonth === 'ALL' ? 'All Months' : monthNames[globalMonth] || globalMonth;
+        return `${yPart} • ${mPart}`;
+      }
+
+      function updateDerivedPeriodInputs() {
+        const ftD = document.getElementById('ftDate')?.value || '';
+        const ftOut = document.getElementById('ftDerivedPeriod');
+        if (ftOut) ftOut.value = ftD ? `${extractYear(ftD)} / ${ftD.slice(5, 7)}` : '—';
+
+        const dsD = document.getElementById('dsDate')?.value || '';
+        const dsOut = document.getElementById('dsDerivedPeriod');
+        if (dsOut) dsOut.value = dsD ? `${extractYear(dsD)} / ${dsD.slice(5, 7)}` : '—';
+      }
+
+      function showBanner(msg, tone = 'info') {
+        const el = document.getElementById('suiteBanner');
+        const txt = document.getElementById('suiteBannerText');
+        if (!el || !txt) return;
+        el.className = 'rounded-xl border px-4 py-3 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 shadow-sm ';
+        if (tone === 'success') el.className += 'bg-emerald-50 border-emerald-300 text-emerald-950';
+        else if (tone === 'warning') el.className += 'bg-amber-50 border-amber-300 text-amber-950';
+        else el.className += 'bg-slate-900 border-slate-800 text-white';
+        txt.textContent = msg;
+        el.classList.remove('hidden');
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function fmtNum(n, dec = 1) {
+        return (Number(n) || 0).toLocaleString('en-US', {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      }
+
+      function csvCell(v) {
+        const s = v === undefined || v === null ? '' : String(v);
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      }
+
+      function downloadText(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function registerPwaManifest() {
+        try {
+          const manifest = {
+            name: 'SR Granites — Footage & Diesel Intake Suite',
+            short_name: 'SR Intake',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#f4f6f8',
+            theme_color: '#0f172a'
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = URL.createObjectURL(blob);
+          document.head.appendChild(link);
+        } catch (e) {
+          // Safe no-op
+        }
+      }
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll('.suite-tab-btn').forEach((btn) => {
+          const isAct = btn.getAttribute('data-suite-tab') === tabName;
+          btn.className = `suite-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+            isAct
+              ? 'bg-slate-900 text-amber-300 shadow-sm'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          }`;
+        });
+
+        document.getElementById('workspace-footage')?.classList.toggle('hidden', tabName !== 'footage');
+        document.getElementById('workspace-diesel')?.classList.toggle('hidden', tabName !== 'diesel');
+        document.getElementById('workspace-reconciliation')?.classList.toggle('hidden', tabName !== 'reconciliation');
+
+        renderActiveWorkspace();
+      }
+
+      function renderOperatorControls() {
+        const sel = document.getElementById('ftOperatorSelect');
+        const chips = document.getElementById('ftOperatorChips');
+        const filterSel = document.getElementById('ftFilterOperator');
+        const currentOp = sel && sel.value ? sel.value : footageOperators[0] || 'Murali';
+        const currentFilter = filterSel ? filterSel.value : 'ALL';
+
+        if (sel) {
+          sel.innerHTML = '';
+          footageOperators.forEach((op) => {
+            const o = document.createElement('option');
+            o.value = op;
+            o.textContent = op;
+            o.selected = op === currentOp;
+            sel.appendChild(o);
+          });
+        }
+
+        if (chips) {
+          chips.innerHTML = '';
+          footageOperators.forEach((op) => {
+            const active = (sel ? sel.value : currentOp) === op;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = op;
+            b.className = `px-2.5 py-1 rounded-lg text-xs font-bold border transition cursor-pointer ${
+              active ? 'bg-slate-900 text-amber-300 border-slate-900' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+            }`;
+            b.addEventListener('click', () => {
+              if (sel) sel.value = op;
+              renderOperatorControls();
+            });
+            chips.appendChild(b);
+          });
+        }
+
+        if (filterSel) {
+          filterSel.innerHTML = '<option value="ALL">All Operators</option>';
+          footageOperators.forEach((op) => {
+            const o = document.createElement('option');
+            o.value = op;
+            o.textContent = op;
+            o.selected = op === currentFilter;
+            filterSel.appendChild(o);
+          });
+        }
+      }
+
+      function updateHoleCalc() {
+        const holes = parseFloat(document.getElementById('ftHoleCount')?.value) || 0;
+        const depth = parseFloat(document.getElementById('ftDepth')?.value) || 0;
+        const out = document.getElementById('ftHoleCalcReadout');
+        if (out) out.textContent = `${fmtNum(holes * depth, 1)} ft`;
+        return holes * depth;
+      }
+
+      function getFilteredFootage() {
+        const opFilter = document.getElementById('ftFilterOperator')?.value || 'ALL';
+        const q = (document.getElementById('ftFilterSearch')?.value || '').trim().toLowerCase();
+        return footageEntries
+          .filter((e) => {
+            if (!matchesYearMonth(e.date)) return false;
+            if (opFilter !== 'ALL' && e.operator !== opFilter) return false;
+            if (q) {
+              const hay = `${e.date} ${e.operator} ${e.depth} ${e.footage} ${e.reason} ${e.notes}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .slice()
+          .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      }
+
+      function getFilteredDiesel() {
+        const srcFilter = document.getElementById('dsFilterSource')?.value || 'ALL';
+        const q = (document.getElementById('dsFilterSearch')?.value || '').trim().toLowerCase();
+        return dieselEntries
+          .filter((e) => {
+            if (!matchesYearMonth(e.date)) return false;
+            if (srcFilter !== 'ALL' && e.source !== srcFilter) return false;
+            if (q) {
+              const hay = `${e.date} ${e.source} ${e.target} ${e.liters} ${e.meter} ${e.slipNo} ${e.notes}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .slice()
+          .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      }
+
+      function renderFootageWorkspace() {
+        const rows = getFilteredFootage();
+        let totalFt = 0;
+        const activeDays = new Set();
+        rows.forEach((r) => {
+          const ft = Number(r.footage) || 0;
+          totalFt += ft;
+          if (ft > 0 && r.date) activeDays.add(r.date);
+        });
+        const avgDay = activeDays.size > 0 ? totalFt / activeDays.size : 0;
+
+        document.getElementById('ftKpiTotal').textContent = `${fmtNum(totalFt, 1)} ft`;
+        document.getElementById('ftKpiActiveDays').textContent = String(activeDays.size);
+        document.getElementById('ftKpiAvgDay').textContent = `${fmtNum(avgDay, 1)} ft`;
+        document.getElementById('ftKpiGridTotal').textContent = `${fmtNum(totalFt, 1)} ft`;
+        document.getElementById('ftChartBadge').textContent = getPeriodLabel();
+        document.getElementById('ftTableCaption').textContent = `${rows.length} ${rows.length === 1 ? 'entry' : 'entries'} • ${getPeriodLabel()}`;
+
+        const canvas = document.getElementById('footageTrendChart');
+        const fallback = document.getElementById('footageChartFallback');
+        const depthCanvas = document.getElementById('footageDepthChart');
+        const depthFallback = document.getElementById('footageDepthFallback');
+
+        if (typeof Chart === 'undefined' || !canvas || !depthCanvas) {
+          canvas?.classList.add('hidden');
+          fallback?.classList.remove('hidden');
+          depthCanvas?.classList.add('hidden');
+          depthFallback?.classList.remove('hidden');
+        } else {
+          canvas.classList.remove('hidden');
+          fallback?.classList.add('hidden');
+          depthCanvas.classList.remove('hidden');
+          depthFallback?.classList.add('hidden');
+
+          const byDate = new Map();
+          const byDepth = new Map();
+          DEPTH_TIERS.forEach((d) => byDepth.set(d, 0));
+
+          rows.forEach((r) => {
+            const ft = Number(r.footage) || 0;
+            byDate.set(r.date, (byDate.get(r.date) || 0) + ft);
+            const dKey = String(r.depth ?? '');
+            byDepth.set(dKey, (byDepth.get(dKey) || 0) + ft);
+          });
+
+          const labels = Array.from(byDate.keys()).sort();
+          const vals = labels.map((d) => Number(byDate.get(d).toFixed(1)));
+          if (footageChart) footageChart.destroy();
+          footageChart = new Chart(canvas.getContext('2d'), {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [{
+                label: 'Footage (ft)',
+                data: vals,
+                borderColor: '#0f172a',
+                backgroundColor: 'rgba(15, 23, 42, 0.12)',
+                fill: true,
+                tension: 0.25,
+                pointRadius: 3
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true } }
+            }
+          });
+
+          if (footageDepthChart) footageDepthChart.destroy();
+          footageDepthChart = new Chart(depthCanvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: DEPTH_TIERS.map((d) => `${d} ft`),
+              datasets: [{
+                label: 'Footage (ft)',
+                data: DEPTH_TIERS.map((d) => Number((byDepth.get(d) || 0).toFixed(1))),
+                backgroundColor: 'rgba(15, 23, 42, 0.82)',
+                borderRadius: 4
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true } }
+            }
+          });
+        }
+
+        const tbody = document.getElementById('footageTableBody');
+        tbody.innerHTML = '';
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="py-7 text-center text-slate-500">No footage entries for current filter.</td></tr>';
+          return;
+        }
+        rows.forEach((r) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50';
+          tr.innerHTML = `
+            <td class="py-2.5 px-3 whitespace-nowrap font-semibold">${escapeHtml(r.date)}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap font-bold">${escapeHtml(r.operator)}</td>
+            <td class="py-2.5 px-2.5 whitespace-nowrap text-right text-slate-700">${escapeHtml(r.depth)} ft</td>
+            <td class="py-2.5 px-2.5 whitespace-nowrap text-right font-extrabold text-slate-900">${fmtNum(r.footage, 1)}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${r.reason === 'None' ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-950'}">${escapeHtml(r.reason || 'None')}</span></td>
+            <td class="py-2.5 px-3 text-slate-600">${escapeHtml(r.notes || '—')}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap text-center">
+              <button type="button" data-ft-edit="${escapeHtml(r.id)}" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold mr-1 cursor-pointer">Edit</button>
+              <button type="button" data-ft-del="${escapeHtml(r.id)}" class="px-2 py-1 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-bold cursor-pointer">Del</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderDieselWorkspace() {
+        const rows = getFilteredDiesel();
+        let totalL = 0;
+        let count0 = 0;
+        let count20 = 0;
+        let count40 = 0;
+        let count60Plus = 0;
+        const activeDays = new Set();
+
+        rows.forEach((r) => {
+          const l = Number(r.liters) || 0;
+          totalL += l;
+          if (l > 0 && r.date) activeDays.add(r.date);
+          if (l === 0) count0 += 1;
+          else if (Math.abs(l - 20) < 0.01) count20 += 1;
+          else if (Math.abs(l - 40) < 0.01) count40 += 1;
+          else if (l >= 60) count60Plus += 1;
+        });
+
+        document.getElementById('dsKpiTotal').textContent = `${fmtNum(totalL, 1)} L`;
+        document.getElementById('dsKpiActiveDays').textContent = String(activeDays.size);
+        document.getElementById('dsKpi20Count').textContent = String(count20);
+        document.getElementById('dsKpi40Count').textContent = String(count40);
+        document.getElementById('dsChartBadge').textContent = getPeriodLabel();
+        document.getElementById('dsTableCaption').textContent = `${rows.length} ${rows.length === 1 ? 'entry' : 'entries'} • ${getPeriodLabel()}`;
+
+        const canvas = document.getElementById('dieselBarChart');
+        const fallback = document.getElementById('dieselChartFallback');
+        const shiftCanvas = document.getElementById('dieselShiftChart');
+        const shiftFallback = document.getElementById('dieselShiftFallback');
+
+        if (typeof Chart === 'undefined' || !canvas || !shiftCanvas) {
+          canvas?.classList.add('hidden');
+          fallback?.classList.remove('hidden');
+          shiftCanvas?.classList.add('hidden');
+          shiftFallback?.classList.remove('hidden');
+        } else {
+          canvas.classList.remove('hidden');
+          fallback?.classList.add('hidden');
+          shiftCanvas.classList.remove('hidden');
+          shiftFallback?.classList.add('hidden');
+
+          const byDate = new Map();
+          rows.forEach((r) => {
+            byDate.set(r.date, (byDate.get(r.date) || 0) + (Number(r.liters) || 0));
+          });
+          const labels = Array.from(byDate.keys()).sort();
+          const vals = labels.map((d) => Number(byDate.get(d).toFixed(1)));
+          if (dieselChart) dieselChart.destroy();
+          dieselChart = new Chart(canvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [{
+                label: 'Diesel Issued (L)',
+                data: vals,
+                backgroundColor: 'rgba(245, 158, 11, 0.85)',
+                borderColor: '#b45309',
+                borderWidth: 1,
+                borderRadius: 4
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true } }
+            }
+          });
+
+          if (dieselShiftChart) dieselShiftChart.destroy();
+          dieselShiftChart = new Chart(shiftCanvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: ['0 L', '20 L', '40 L', '60+ L'],
+              datasets: [{
+                label: 'Entries',
+                data: [count0, count20, count40, count60Plus],
+                backgroundColor: ['#94a3b8', '#f59e0b', '#d97706', '#0f172a'],
+                borderRadius: 4
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            }
+          });
+        }
+
+        const tbody = document.getElementById('dieselTableBody');
+        tbody.innerHTML = '';
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="py-7 text-center text-slate-500">No diesel entries for current filter.</td></tr>';
+          return;
+        }
+        rows.forEach((r) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50';
+          const slipMeta = [r.meter, r.slipNo ? `Slip: ${r.slipNo}` : ''].filter(Boolean).join(' • ');
+          tr.innerHTML = `
+            <td class="py-2.5 px-3 whitespace-nowrap font-semibold">${escapeHtml(r.date)}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">${escapeHtml(r.source)}</span></td>
+            <td class="py-2.5 px-3 whitespace-nowrap font-bold">${escapeHtml(r.target)}</td>
+            <td class="py-2.5 px-2.5 whitespace-nowrap text-right font-extrabold text-amber-900">${fmtNum(r.liters, 1)} L</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${escapeHtml(slipMeta || '—')}</td>
+            <td class="py-2.5 px-3 text-slate-600">${escapeHtml(r.notes || '—')}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap text-center">
+              <button type="button" data-ds-edit="${escapeHtml(r.id)}" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold mr-1 cursor-pointer">Edit</button>
+              <button type="button" data-ds-del="${escapeHtml(r.id)}" class="px-2 py-1 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-bold cursor-pointer">Del</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderReconciliationWorkspace() {
+        const yoyGrid = document.getElementById('yoyCardsGrid');
+        const tbody = document.getElementById('reconciliationTableBody');
+        if (!tbody) return;
+
+        // Compute YoY totals across all years in datasets + operatingYears
+        const yearMap = new Map();
+        operatingYears.forEach((y) => yearMap.set(y, { ft: 0, ds: 0 }));
+
+        footageEntries.forEach((e) => {
+          if (reconDateFilter && e.date !== reconDateFilter) return;
+          const y = extractYear(e.date);
+          if (!y) return;
+          if (!yearMap.has(y)) yearMap.set(y, { ft: 0, ds: 0 });
+          yearMap.get(y).ft += Number(e.footage) || 0;
+        });
+
+        dieselEntries.forEach((e) => {
+          if (reconDateFilter && e.date !== reconDateFilter) return;
+          const y = extractYear(e.date);
+          if (!y) return;
+          if (!yearMap.has(y)) yearMap.set(y, { ft: 0, ds: 0 });
+          yearMap.get(y).ds += Number(e.liters) || 0;
+        });
+
+        if (yoyGrid) {
+          yoyGrid.innerHTML = '';
+          const activeYears = Array.from(yearMap.entries())
+            .filter(([y, v]) => v.ft > 0 || v.ds > 0 || y === '2026')
+            .sort((a, b) => a[0].localeCompare(b[0]));
+
+          activeYears.forEach(([y, v]) => {
+            const eff = v.ds > 0 ? (v.ft / v.ds).toFixed(2) : '—';
+            const card = document.createElement('div');
+            card.className = 'bg-white border border-slate-200 rounded-2xl p-4 shadow-sm';
+            card.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Year ${escapeHtml(y)}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">${eff} ft/L</span>
+              </div>
+              <div class="text-xl font-extrabold text-slate-900 mt-1.5">${fmtNum(v.ft, 1)} ft</div>
+              <div class="text-xs font-bold text-amber-900 mt-0.5">${fmtNum(v.ds, 1)} L diesel</div>
+            `;
+            yoyGrid.appendChild(card);
+          });
+        }
+
+        // Dynamic Year-Month rows
+        const monthMap = new Map();
+        const addToMonth = (dateStr, ftAdd, dsAdd) => {
+          if (!dateStr) return;
+          if (reconDateFilter && dateStr !== reconDateFilter) return;
+          if (!matchesYearMonth(dateStr)) return;
+          const mk = extractMonthKey(dateStr);
+          if (!monthMap.has(mk)) monthMap.set(mk, { ft: 0, ds: 0 });
+          const rec = monthMap.get(mk);
+          rec.ft += ftAdd;
+          rec.ds += dsAdd;
+        };
+
+        footageEntries.forEach((e) => addToMonth(e.date, Number(e.footage) || 0, 0));
+        dieselEntries.forEach((e) => addToMonth(e.date, 0, Number(e.liters) || 0));
+
+        tbody.innerHTML = '';
+        const sortedMonths = Array.from(monthMap.keys()).sort();
+        if (!sortedMonths.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-7 text-center text-slate-500">No entries match the selected Year / Month / Date filter.</td></tr>';
+          return;
+        }
+
+        sortedMonths.forEach((mk) => {
+          const { ft, ds } = monthMap.get(mk);
+          const ftPerL = ds > 0 ? (ft / ds).toFixed(2) : '—';
+          const flags = [];
+          if (ft > 0 && ds === 0) flags.push('Anomaly: Footage logged with 0 L diesel');
+          if (ds > 0 && ft === 0) flags.push('Anomaly: Diesel logged with 0 ft footage');
+          if (SHEET_DISCREPANCY_NOTES[mk]) flags.push(SHEET_DISCREPANCY_NOTES[mk]);
+
+          const tr = document.createElement('tr');
+          tr.className = flags.length ? 'bg-amber-50/50 hover:bg-amber-50' : 'hover:bg-slate-50';
+          tr.innerHTML = `
+            <td class="py-3 px-3.5 font-extrabold text-slate-900">${escapeHtml(mk)}</td>
+            <td class="py-3 px-3.5 text-right font-extrabold text-slate-900">${fmtNum(ft, 1)} ft</td>
+            <td class="py-3 px-3.5 text-right font-extrabold text-amber-900">${fmtNum(ds, 1)} L</td>
+            <td class="py-3 px-3.5 text-right font-bold text-emerald-800">${ftPerL}</td>
+            <td class="py-3 px-3.5 text-xs text-slate-700">${escapeHtml(flags.join(' • ') || 'OK')}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderActiveWorkspace() {
+        if (activeTab === 'footage') renderFootageWorkspace();
+        else if (activeTab === 'diesel') renderDieselWorkspace();
+        else renderReconciliationWorkspace();
+      }
+
+      function getDefaultDateForCurrentYearMonth() {
+        const y = globalYear === 'ALL' ? String(new Date().getFullYear()) : globalYear;
+        const m = globalMonth === 'ALL' ? '01' : globalMonth;
+        return `${y}-${m}-01`;
+      }
+
+      function resetFootageForm() {
+        editingFootageId = null;
+        document.getElementById('ftFormTitle').textContent = 'Footage Intake Form';
+        document.getElementById('ftSubmitBtn').textContent = 'Save Footage Entry';
+        document.getElementById('ftCancelEditBtn').classList.add('hidden');
+        document.getElementById('ftDate').value = getDefaultDateForCurrentYearMonth();
+        document.getElementById('ftDepth').value = '3';
+        document.getElementById('ftHoleCount').value = '';
+        document.getElementById('ftFootage').value = '';
+        document.getElementById('ftReason').value = 'None';
+        document.getElementById('ftNotes').value = '';
+        updateDerivedPeriodInputs();
+        updateHoleCalc();
+      }
+
+      function resetDieselForm() {
+        editingDieselId = null;
+        document.getElementById('dsFormTitle').textContent = 'Diesel Intake Form';
+        document.getElementById('dsSubmitBtn').textContent = 'Save Diesel Entry';
+        document.getElementById('dsCancelEditBtn').classList.add('hidden');
+        document.getElementById('dsDate').value = getDefaultDateForCurrentYearMonth();
+        document.getElementById('dsSource').value = 'Main Bunk';
+        document.getElementById('dsTarget').value = 'Murali';
+        document.getElementById('dsLiters').value = '20';
+        document.getElementById('dsMeter').value = '';
+        document.getElementById('dsSlipNo').value = '';
+        document.getElementById('dsNotes').value = '';
+        updateDerivedPeriodInputs();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.suite-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-suite-tab')));
+        });
+
+        document.getElementById('globalYearFilter')?.addEventListener('change', (e) => {
+          globalYear = e.target.value;
+          resetFootageForm();
+          resetDieselForm();
+          renderActiveWorkspace();
+        });
+
+        document.getElementById('globalMonthFilter')?.addEventListener('change', (e) => {
+          globalMonth = e.target.value;
+          resetFootageForm();
+          resetDieselForm();
+          renderActiveWorkspace();
+        });
+
+        // Custom Year panel
+        document.getElementById('openAddYearBtn')?.addEventListener('click', () => {
+          document.getElementById('addYearPanel')?.classList.toggle('hidden');
+          document.getElementById('customYearInput')?.focus();
+        });
+
+        document.getElementById('cancelCustomYearBtn')?.addEventListener('click', () => {
+          document.getElementById('addYearPanel')?.classList.add('hidden');
+        });
+
+        document.getElementById('saveCustomYearBtn')?.addEventListener('click', () => {
+          const inp = document.getElementById('customYearInput');
+          const yr = parseInt(inp?.value || '', 10);
+          if (Number.isNaN(yr) || yr < 2000 || yr > 2099) {
+            showBanner('Enter a valid operating year between 2000 and 2099.', 'warning');
+            return;
+          }
+          const yStr = String(yr);
+          if (!operatingYears.includes(yStr)) {
+            operatingYears.push(yStr);
+            operatingYears.sort();
+          }
+          globalYear = yStr;
+          localStorage.setItem(YEARS_STORAGE_KEY, JSON.stringify(operatingYears));
+          renderYearSelector();
+          inp.value = '';
+          document.getElementById('addYearPanel')?.classList.add('hidden');
+          resetFootageForm();
+          resetDieselForm();
+          renderActiveWorkspace();
+          showBanner(`Added and selected year ${yStr}.`, 'success');
+        });
+
+        // Install / APK Modal
+        document.getElementById('installApkGuideBtn')?.addEventListener('click', () => {
+          document.getElementById('installApkModal')?.classList.remove('hidden');
+        });
+        document.getElementById('closeApkModalBtn')?.addEventListener('click', () => {
+          document.getElementById('installApkModal')?.classList.add('hidden');
+        });
+        document.getElementById('doneApkModalBtn')?.addEventListener('click', () => {
+          document.getElementById('installApkModal')?.classList.add('hidden');
+        });
+        document.getElementById('downloadManifestBtn')?.addEventListener('click', () => {
+          const manifest = {
+            name: 'SR Granites — Footage & Diesel Intake Suite',
+            short_name: 'SR Intake',
+            start_url: './rock-drill-footage-intake.html',
+            display: 'standalone',
+            background_color: '#f4f6f8',
+            theme_color: '#0f172a'
+          };
+          downloadText('manifest.webmanifest', JSON.stringify(manifest, null, 2), 'application/manifest+json');
+          showBanner('Downloaded manifest.webmanifest for Android/PWA packaging.', 'success');
+        });
+
+        // JSON Export / Import
+        document.getElementById('backupJsonBtn')?.addEventListener('click', () => {
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            sr_operating_years_v1: operatingYears,
+            sr_footage_entries_v1: footageEntries,
+            sr_diesel_entries_v1: dieselEntries,
+            sr_footage_operators_v1: footageOperators
+          };
+          downloadText('SR_Granites_MultiYear_Backup.json', JSON.stringify(payload, null, 2), 'application/json');
+          showBanner('Exported multi-year JSON backup.', 'success');
+        });
+
+        document.getElementById('importJsonInput')?.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(String(ev.target?.result || '{}'));
+              if (!Array.isArray(parsed.sr_footage_entries_v1) || !Array.isArray(parsed.sr_diesel_entries_v1)) {
+                showBanner('Invalid backup JSON: missing separate footage/diesel arrays.', 'warning');
+                return;
+              }
+              footageEntries = parsed.sr_footage_entries_v1;
+              dieselEntries = parsed.sr_diesel_entries_v1;
+              if (Array.isArray(parsed.sr_footage_operators_v1)) {
+                footageOperators = Array.from(new Set([...DEFAULT_OPERATORS, ...parsed.sr_footage_operators_v1]));
+              }
+              if (Array.isArray(parsed.sr_operating_years_v1)) {
+                operatingYears = Array.from(new Set([...DEFAULT_YEARS, ...parsed.sr_operating_years_v1.map(String)])).sort();
+              }
+              saveFootageStore();
+              saveDieselStore();
+              renderYearSelector();
+              renderOperatorControls();
+              renderActiveWorkspace();
+              showBanner(`Restored backup from "${file.name}".`, 'success');
+            } catch (err) {
+              showBanner('Could not parse JSON backup file.', 'warning');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('load2026SampleBtn')?.addEventListener('click', () => {
+          const sampleFt = createSampleFootageEntries();
+          const sampleDs = createSampleDieselEntries();
+          const existingFtIds = new Set(footageEntries.map((x) => x.id));
+          const existingDsIds = new Set(dieselEntries.map((x) => x.id));
+          sampleFt.forEach((x) => { if (!existingFtIds.has(x.id)) footageEntries.push(x); });
+          sampleDs.forEach((x) => { if (!existingDsIds.has(x.id)) dieselEntries.push(x); });
+          saveFootageStore();
+          saveDieselStore();
+          renderActiveWorkspace();
+          showBanner('Loaded 2026 sample data without locking the app to 2026.', 'success');
+        });
+
+        document.getElementById('clearSampleBtn')?.addEventListener('click', () => {
+          footageEntries = footageEntries.filter((x) => !String(x.id || '').startsWith('ft-2026-'));
+          dieselEntries = dieselEntries.filter((x) => !String(x.id || '').startsWith('ds-2026-'));
+          saveFootageStore();
+          saveDieselStore();
+          renderActiveWorkspace();
+          showBanner('Cleared 2026 sample entries; your multi-year records remain intact.', 'info');
+        });
+
+        // Footage Form events
+        document.getElementById('ftDate')?.addEventListener('input', updateDerivedPeriodInputs);
+        document.getElementById('ftToggleAddOpBtn')?.addEventListener('click', () => {
+          document.getElementById('ftAddOpBox')?.classList.toggle('hidden');
+          document.getElementById('ftNewOpInput')?.focus();
+        });
+
+        document.getElementById('ftSaveOpBtn')?.addEventListener('click', () => {
+          const inp = document.getElementById('ftNewOpInput');
+          const name = (inp?.value || '').trim();
+          if (!name) return;
+          const formatted = name.split(/\s+/).map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
+          if (!footageOperators.includes(formatted)) footageOperators.push(formatted);
+          saveFootageStore();
+          renderOperatorControls();
+          document.getElementById('ftOperatorSelect').value = formatted;
+          renderOperatorControls();
+          inp.value = '';
+          document.getElementById('ftAddOpBox')?.classList.add('hidden');
+          showBanner(`Added operator "${formatted}" to Footage App.`, 'success');
+        });
+
+        document.getElementById('ftOperatorSelect')?.addEventListener('change', renderOperatorControls);
+        document.getElementById('ftHoleCount')?.addEventListener('input', updateHoleCalc);
+        document.getElementById('ftDepth')?.addEventListener('change', updateHoleCalc);
+        document.getElementById('ftApplyHoleCalcBtn')?.addEventListener('click', () => {
+          document.getElementById('ftFootage').value = updateHoleCalc().toFixed(1);
+        });
+
+        document.getElementById('ftResetFormBtn')?.addEventListener('click', resetFootageForm);
+        document.getElementById('ftCancelEditBtn')?.addEventListener('click', resetFootageForm);
+
+        document.getElementById('footageForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const dateVal = document.getElementById('ftDate').value;
+          const yr = extractYear(dateVal);
+          if (yr && !operatingYears.includes(yr)) {
+            operatingYears.push(yr);
+            operatingYears.sort();
+            renderYearSelector();
+          }
+          const record = {
+            date: dateVal,
+            operator: document.getElementById('ftOperatorSelect').value,
+            depth: parseFloat(document.getElementById('ftDepth').value) || 3,
+            footage: parseFloat(document.getElementById('ftFootage').value) || 0,
+            reason: document.getElementById('ftReason').value,
+            notes: document.getElementById('ftNotes').value.trim()
+          };
+          if (editingFootageId) {
+            footageEntries = footageEntries.map((x) => (x.id === editingFootageId ? { ...x, ...record } : x));
+            showBanner('Updated Footage App entry.', 'success');
+          } else {
+            footageEntries.push({ id: 'ft-' + Date.now(), ...record });
+            showBanner(`Saved ${fmtNum(record.footage, 1)} ft for ${record.operator} (${record.date}).`, 'success');
+          }
+          saveFootageStore();
+          resetFootageForm();
+          renderFootageWorkspace();
+        });
+
+        document.getElementById('footageTableBody')?.addEventListener('click', (e) => {
+          const editId = e.target.getAttribute('data-ft-edit');
+          const delId = e.target.getAttribute('data-ft-del');
+          if (editId) {
+            const row = footageEntries.find((x) => x.id === editId);
+            if (!row) return;
+            editingFootageId = row.id;
+            document.getElementById('ftFormTitle').textContent = 'Edit Footage Entry';
+            document.getElementById('ftSubmitBtn').textContent = 'Update Footage Entry';
+            document.getElementById('ftCancelEditBtn').classList.remove('hidden');
+            document.getElementById('ftDate').value = row.date;
+            updateDerivedPeriodInputs();
+            document.getElementById('ftOperatorSelect').value = row.operator;
+            renderOperatorControls();
+            document.getElementById('ftDepth').value = String(row.depth);
+            document.getElementById('ftFootage').value = String(row.footage);
+            document.getElementById('ftReason').value = row.reason || 'None';
+            document.getElementById('ftNotes').value = row.notes || '';
+          } else if (delId) {
+            footageEntries = footageEntries.filter((x) => x.id !== delId);
+            if (editingFootageId === delId) resetFootageForm();
+            saveFootageStore();
+            renderFootageWorkspace();
+            showBanner('Deleted Footage App entry.', 'info');
+          }
+        });
+
+        document.getElementById('ftFilterOperator')?.addEventListener('change', renderFootageWorkspace);
+        document.getElementById('ftFilterSearch')?.addEventListener('input', renderFootageWorkspace);
+
+        document.getElementById('exportFootageCsvBtn')?.addEventListener('click', () => {
+          const rows = getFilteredFootage();
+          const lines = [['Year', 'Date', 'Operator', 'Depth_ft', 'Footage_ft', 'Reason_Code', 'Notes'].map(csvCell).join(',')];
+          rows.forEach((r) => {
+            lines.push([extractYear(r.date), r.date, r.operator, r.depth, r.footage, r.reason, r.notes].map(csvCell).join(','));
+          });
+          downloadText(`SR_Granites_Footage_${globalYear}_${globalMonth}.csv`, lines.join('\n'), 'text/csv;charset=utf-8;');
+          showBanner(`Exported ${rows.length} Footage App rows to CSV.`, 'success');
+        });
+
+        // Diesel Form events
+        document.getElementById('dsDate')?.addEventListener('input', updateDerivedPeriodInputs);
+        document.querySelectorAll('.ds-preset').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById('dsLiters').value = btn.getAttribute('data-ds-preset') || '0';
+          });
+        });
+
+        document.getElementById('dsResetFormBtn')?.addEventListener('click', resetDieselForm);
+        document.getElementById('dsCancelEditBtn')?.addEventListener('click', resetDieselForm);
+
+        document.getElementById('dieselForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const dateVal = document.getElementById('dsDate').value;
+          const yr = extractYear(dateVal);
+          if (yr && !operatingYears.includes(yr)) {
+            operatingYears.push(yr);
+            operatingYears.sort();
+            renderYearSelector();
+          }
+          const record = {
+            date: dateVal,
+            source: document.getElementById('dsSource').value,
+            target: document.getElementById('dsTarget').value,
+            liters: parseFloat(document.getElementById('dsLiters').value) || 0,
+            meter: document.getElementById('dsMeter').value.trim(),
+            slipNo: document.getElementById('dsSlipNo').value.trim(),
+            notes: document.getElementById('dsNotes').value.trim()
+          };
+          if (editingDieselId) {
+            dieselEntries = dieselEntries.map((x) => (x.id === editingDieselId ? { ...x, ...record } : x));
+            showBanner('Updated Diesel App entry.', 'success');
+          } else {
+            dieselEntries.push({ id: 'ds-' + Date.now(), ...record });
+            showBanner(`Saved ${fmtNum(record.liters, 1)} L for ${record.target} (${record.date}).`, 'success');
+          }
+          saveDieselStore();
+          resetDieselForm();
+          renderDieselWorkspace();
+        });
+
+        document.getElementById('dieselTableBody')?.addEventListener('click', (e) => {
+          const editId = e.target.getAttribute('data-ds-edit');
+          const delId = e.target.getAttribute('data-ds-del');
+          if (editId) {
+            const row = dieselEntries.find((x) => x.id === editId);
+            if (!row) return;
+            editingDieselId = row.id;
+            document.getElementById('dsFormTitle').textContent = 'Edit Diesel Entry';
+            document.getElementById('dsSubmitBtn').textContent = 'Update Diesel Entry';
+            document.getElementById('dsCancelEditBtn').classList.remove('hidden');
+            document.getElementById('dsDate').value = row.date;
+            updateDerivedPeriodInputs();
+            document.getElementById('dsSource').value = row.source;
+            document.getElementById('dsTarget').value = row.target;
+            document.getElementById('dsLiters').value = String(row.liters);
+            document.getElementById('dsMeter').value = row.meter || '';
+            document.getElementById('dsSlipNo').value = row.slipNo || '';
+            document.getElementById('dsNotes').value = row.notes || '';
+          } else if (delId) {
+            dieselEntries = dieselEntries.filter((x) => x.id !== delId);
+            if (editingDieselId === delId) resetDieselForm();
+            saveDieselStore();
+            renderDieselWorkspace();
+            showBanner('Deleted Diesel App entry.', 'info');
+          }
+        });
+
+        document.getElementById('dsFilterSource')?.addEventListener('change', renderDieselWorkspace);
+        document.getElementById('dsFilterSearch')?.addEventListener('input', renderDieselWorkspace);
+
+        document.getElementById('exportDieselCsvBtn')?.addEventListener('click', () => {
+          const rows = getFilteredDiesel();
+          const lines = [['Year', 'Date', 'Source', 'Operator_Vehicle', 'Diesel_L', 'Meter', 'Slip_No', 'Notes'].map(csvCell).join(',')];
+          rows.forEach((r) => {
+            lines.push([extractYear(r.date), r.date, r.source, r.target, r.liters, r.meter, r.slipNo, r.notes].map(csvCell).join(','));
+          });
+          downloadText(`SR_Granites_Diesel_${globalYear}_${globalMonth}.csv`, lines.join('\n'), 'text/csv;charset=utf-8;');
+          showBanner(`Exported ${rows.length} Diesel App rows to CSV.`, 'success');
+        });
+
+        // Reconciliation date filter
+        document.getElementById('reconDateFilter')?.addEventListener('input', (e) => {
+          reconDateFilter = e.target.value;
+          renderReconciliationWorkspace();
+        });
+        document.getElementById('clearReconDateBtn')?.addEventListener('click', () => {
+          reconDateFilter = '';
+          const inp = document.getElementById('reconDateFilter');
+          if (inp) inp.value = '';
+          renderReconciliationWorkspace();
+        });
+
+        document.getElementById('closeSuiteBannerBtn')?.addEventListener('click', () => {
+          document.getElementById('suiteBanner')?.classList.add('hidden');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadIndependentStores();
+        registerPwaManifest();
+        renderYearSelector();
+        renderOperatorControls();
+        resetFootageForm();
+        resetDieselForm();
+        bindEvents();
+        switchTab('footage');
+      });
+    })();
+  </script>
+</body>
+</html>
